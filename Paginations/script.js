@@ -52,6 +52,18 @@ nextButton.addEventListener("click", () => {
   }
 });
 
+pageLinks.forEach((link) => {
+  link.addEventListener("click", (e) => {
+    e.preventDefault();
+    const page = parseInt(link.getAttribute("data-page"));
+    // console.log(page);
+    if (page !== currentPage) {
+      currentPage = page;
+      displayPage(currentPage);
+      updatePagination();
+    }
+  });
+});
 
 displayPage(currentPage);
 updatePagination();
