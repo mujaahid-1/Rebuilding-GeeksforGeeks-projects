@@ -25,5 +25,17 @@ function displayPage(page) {
   });
 }
 
+// Function to update pagination buttons and page numbers.
+function updatePagination() {
+  pageNumbers.textContent = `Page ${currentPage} of ${totalNumberOfPages}`;
+  prevButton.disabled = currentPage === 1;
+  nextButton.disabled = currentPage === totalNumberOfPages;
+  pageLinks.forEach((link) => {
+    const page = parseInt(link.getAttribute("data-page"));
+    link.classList.toggle("active", page === currentPage);
+  });
+}
+
+
 displayPage(currentPage);
 
