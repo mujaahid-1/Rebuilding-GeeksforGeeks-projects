@@ -36,6 +36,22 @@ function updatePagination() {
   });
 }
 
+prevButton.addEventListener("click", () => {
+  if (currentPage > 1) {
+    currentPage--;
+    displayPage(currentPage);
+    updatePagination();
+  }
+});
+
+nextButton.addEventListener("click", () => {
+  if (currentPage < totalNumberOfPages) {
+    currentPage++;
+    displayPage(currentPage);
+    updatePagination();
+  }
+});
+
 
 displayPage(currentPage);
-
+updatePagination();
